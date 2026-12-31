@@ -1,0 +1,19 @@
+name: Versión nueva
+
+# Al publicar una versión, la página se vuelve a publicar y ofrece el instalador nuevo.
+# Pages solo se puede publicar desde main, por eso no lo hace directamente.
+on:
+  release:
+    types: [released, edited, deleted]
+
+permissions:
+  actions: write
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: gh workflow run pagina.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

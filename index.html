@@ -40,7 +40,7 @@
           <h1>Pepitas</h1>
           <p class="frase">Diseña tus patrones de Miyuki y chaquira.</p>
           <p>Pinta cuenta por cuenta, sigue el tejido fila por fila y lleva la cuenta de tus colores.</p>
-          <a class="boton" href="#descarga">Muy pronto para Windows</a>
+          <a class="boton" data-instalador href="%INSTALADOR%">Descargar para Windows</a>
           <p class="nota">Gratis. Funciona sin internet y sin crear una cuenta.</p>
         </div>
         <div class="colibri" id="colibri">
@@ -261,7 +261,13 @@
       <section class="franja dos parejo" id="descarga" style="--franja: #b3273f; --corrido: 240px">
         <div class="texto">
           <h2>Descarga Pepitas</h2>
-          <p>Para Windows. El instalador llega muy pronto a esta página.</p>
+          <p data-si-windows>Para Windows 10 y 11.</p>
+          <p data-si-otro hidden>Pepitas es para computadores con Windows 10 u 11. Abre esta página allá para descargarla.</p>
+          <div class="acciones">
+            <button type="button" class="boton claro" id="compartir" data-si-otro hidden>Compartir el enlace</button>
+            <a class="boton claro" data-instalador data-si-windows href="%INSTALADOR%">Descargar Pepitas</a>
+          </div>
+          <p class="nota">Versión %VERSION%, %MB% MB. Gratis.</p>
         </div>
         <ol class="pasos">
           <li>Abre el archivo descargado.</li>

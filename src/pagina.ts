@@ -2,6 +2,7 @@ import '@fontsource-variable/inter/opsz.css'
 import './estilos.css'
 import { animarColibri } from './colibri'
 import { quieto } from './cuentas'
+import './descarga'
 import { montarPrueba } from './prueba'
 import './videos'
 

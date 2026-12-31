@@ -28,10 +28,26 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Sin un instalador publicado, la página se queda como está: su botón no llevaría a ninguna parte.
+      - name: Buscar el instalador publicado
+        id: instalador
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases" --jq '
+            [.[] | select(.draft or .prerelease | not) as $v | $v.assets[]
+              | select(.name | endswith(".exe"))
+              | {version: ($v.tag_name | ltrimstr("v")), bytes: .size, url: .browser_download_url}][0] // empty
+          ' > version.json
+          cat version.json
+          if [ -s version.json ]; then echo "hay=si" >> "$GITHUB_OUTPUT"; else echo "::notice::Todavía no hay un instalador publicado."; fi
       - run: npm run build
       - uses: actions/configure-pages@v5
+        if: steps.instalador.outputs.hay == 'si'
       - uses: actions/upload-pages-artifact@v4
+        if: steps.instalador.outputs.hay == 'si'
         with:
           path: dist
       - id: publicar
+        if: steps.instalador.outputs.hay == 'si'
         uses: actions/deploy-pages@v4

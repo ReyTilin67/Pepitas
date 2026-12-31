@@ -147,6 +147,27 @@ nav a:not(.boton):hover {
   border-radius: 9px;
 }
 
+.boton.claro {
+  border: 0;
+  background: #fff;
+  color: var(--rojo);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.boton.claro:hover {
+  background: var(--crema);
+}
+
+.acciones {
+  margin-top: 28px;
+}
+
+[data-si-windows][hidden],
+[data-si-otro][hidden] {
+  display: none;
+}
+
 .nota {
   font-size: 1.0625rem;
 }
@@ -432,7 +453,6 @@ nav a:not(.boton):hover {
 
 .centro .ventana video.listo {
   visibility: visible;
-  background: #000;
 }
 
 .con-sonido {
