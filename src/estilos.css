@@ -1,0 +1,44 @@
+:root {
+  --crema: #faf3e8;
+  --tinta: #2b2622;
+  --suave: #6f665e;
+  --rojo: #b3273f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--crema);
+  color: var(--tinta);
+  font: 500 clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem) / 1.5 'Inter Variable', system-ui, sans-serif;
+}
+
+.inicio {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  min-height: 100svh;
+  padding: 32px 20px;
+  text-align: center;
+  color: var(--suave);
+}
+
+h1 {
+  color: var(--rojo);
+  font-size: clamp(4rem, 2.5rem + 8vw, 8rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.frase {
+  color: var(--tinta);
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
