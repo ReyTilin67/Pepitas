@@ -62,7 +62,7 @@
             <source media="(max-width: 700px)" srcset="./src/imagenes/organizar-cel.webp" width="900" height="810" />
             <img src="./src/imagenes/organizar.webp" alt="El inicio de Pepitas, con diez patrones guardados en categorías" width="1600" height="900" loading="lazy" />
           </picture>
-          <p class="aviso">El tráiler llega muy pronto</p>
+          <a class="ver" id="ver-trailer" href="./videos/trailer.mp4" aria-label="Ver el tráiler"></a>
         </div>
       </section>
 
@@ -148,67 +148,91 @@
 
       <section class="franja clara" id="tutoriales" style="--franja: #f1e6d6; --corrido: 768px">
         <h2>Tutoriales</h2>
-        <p class="bajada">Doce videos cortos, de uno a dos minutos. Muy pronto los vas a poder ver aquí.</p>
+        <p class="bajada">Doce videos cortos, de uno a dos minutos. Empieza por el primero o ve al que necesites.</p>
         <ol class="tutoriales">
-          <li id="tutorial-1">
-            <img src="./src/imagenes/tutorial-primero.webp" alt="Cerezas, hecho con cuentas" width="640" height="360" loading="lazy" />
-            <h3>Tu primer patrón</h3>
-            <span>2:04</span>
+          <li id="tutorial-primero">
+            <a href="./videos/primero.mp4">
+              <img src="./src/imagenes/tutorial-primero.webp" alt="Cerezas, hecho con cuentas" width="640" height="360" loading="lazy" />
+              <h3>Tu primer patrón</h3>
+              <span>2:04</span>
+            </a>
           </li>
-          <li id="tutorial-2">
-            <img src="./src/imagenes/tutorial-pintar.webp" alt="Casa de campo, hecho con cuentas" width="640" height="360" loading="lazy" />
-            <h3>Pintar</h3>
-            <span>2:12</span>
+          <li id="tutorial-pintar">
+            <a href="./videos/pintar.mp4">
+              <img src="./src/imagenes/tutorial-pintar.webp" alt="Casa de campo, hecho con cuentas" width="640" height="360" loading="lazy" />
+              <h3>Pintar</h3>
+              <span>2:12</span>
+            </a>
           </li>
-          <li id="tutorial-3">
-            <img src="./src/imagenes/tutorial-espejo.webp" alt="Búho entre una flor y una estrella, hecho con cuentas" width="640" height="360" loading="lazy" />
-            <h3>Espejo</h3>
-            <span>1:55</span>
+          <li id="tutorial-espejo">
+            <a href="./videos/espejo.mp4">
+              <img src="./src/imagenes/tutorial-espejo.webp" alt="Búho entre una flor y una estrella, hecho con cuentas" width="640" height="360" loading="lazy" />
+              <h3>Espejo</h3>
+              <span>1:55</span>
+            </a>
           </li>
-          <li id="tutorial-4">
-            <img src="./src/imagenes/tutorial-copiar.webp" alt="Pulsera con dos peces y la palabra Mar, hecho con cuentas" width="640" height="360" loading="lazy" />
-            <h3>Copiar y motivos</h3>
-            <span>1:54</span>
+          <li id="tutorial-copiar">
+            <a href="./videos/copiar.mp4">
+              <img src="./src/imagenes/tutorial-copiar.webp" alt="Pulsera con dos peces y la palabra Mar, hecho con cuentas" width="640" height="360" loading="lazy" />
+              <h3>Copiar y motivos</h3>
+              <span>1:54</span>
+            </a>
           </li>
-          <li id="tutorial-5">
-            <img src="./src/imagenes/tutorial-cuentas.webp" alt="Sandía, hecho con cuentas" width="640" height="360" loading="lazy" />
-            <h3>Mis cuentas</h3>
-            <span>1:46</span>
+          <li id="tutorial-cuentas">
+            <a href="./videos/cuentas.mp4">
+              <img src="./src/imagenes/tutorial-cuentas.webp" alt="Sandía, hecho con cuentas" width="640" height="360" loading="lazy" />
+              <h3>Mis cuentas</h3>
+              <span>1:46</span>
+            </a>
           </li>
-          <li id="tutorial-6">
-            <img src="./src/imagenes/tutorial-imagen.webp" alt="Globo aerostático, hecho con cuentas" width="640" height="360" loading="lazy" />
-            <h3>Imagen y gotero</h3>
-            <span>1:42</span>
+          <li id="tutorial-imagen">
+            <a href="./videos/imagen.mp4">
+              <img src="./src/imagenes/tutorial-imagen.webp" alt="Globo aerostático, hecho con cuentas" width="640" height="360" loading="lazy" />
+              <h3>Imagen y gotero</h3>
+              <span>1:42</span>
+            </a>
           </li>
-          <li id="tutorial-7">
-            <img src="./src/imagenes/tutorial-colores.webp" alt="Florero con tulipanes, hecho con cuentas" width="640" height="360" loading="lazy" />
-            <h3>Los colores</h3>
-            <span>1:30</span>
+          <li id="tutorial-colores">
+            <a href="./videos/colores.mp4">
+              <img src="./src/imagenes/tutorial-colores.webp" alt="Florero con tulipanes, hecho con cuentas" width="640" height="360" loading="lazy" />
+              <h3>Los colores</h3>
+              <span>1:30</span>
+            </a>
           </li>
-          <li id="tutorial-8">
-            <img src="./src/imagenes/tutorial-foto.webp" alt="Tucán, hecho con cuentas" width="640" height="360" loading="lazy" />
-            <h3>De foto a patrón</h3>
-            <span>1:44</span>
+          <li id="tutorial-foto">
+            <a href="./videos/foto.mp4">
+              <img src="./src/imagenes/tutorial-foto.webp" alt="Tucán, hecho con cuentas" width="640" height="360" loading="lazy" />
+              <h3>De foto a patrón</h3>
+              <span>1:44</span>
+            </a>
           </li>
-          <li id="tutorial-9">
-            <img src="./src/imagenes/tutorial-calcar.webp" alt="Zorro, hecho con cuentas" width="640" height="360" loading="lazy" />
-            <h3>Calcar un tejido</h3>
-            <span>1:22</span>
+          <li id="tutorial-calcar">
+            <a href="./videos/calcar.mp4">
+              <img src="./src/imagenes/tutorial-calcar.webp" alt="Zorro, hecho con cuentas" width="640" height="360" loading="lazy" />
+              <h3>Calcar un tejido</h3>
+              <span>1:22</span>
+            </a>
           </li>
-          <li id="tutorial-10">
-            <img src="./src/imagenes/tutorial-tejer.webp" alt="Velero, hecho con cuentas" width="640" height="360" loading="lazy" />
-            <h3>Modo tejido</h3>
-            <span>1:26</span>
+          <li id="tutorial-tejer">
+            <a href="./videos/tejer.mp4">
+              <img src="./src/imagenes/tutorial-tejer.webp" alt="Velero, hecho con cuentas" width="640" height="360" loading="lazy" />
+              <h3>Modo tejido</h3>
+              <span>1:26</span>
+            </a>
           </li>
-          <li id="tutorial-11">
-            <img src="./src/imagenes/tutorial-exportar.webp" alt="Mandala, hecho con cuentas" width="640" height="360" loading="lazy" />
-            <h3>Exportar e imprimir</h3>
-            <span>1:33</span>
+          <li id="tutorial-exportar">
+            <a href="./videos/exportar.mp4">
+              <img src="./src/imagenes/tutorial-exportar.webp" alt="Mandala, hecho con cuentas" width="640" height="360" loading="lazy" />
+              <h3>Exportar e imprimir</h3>
+              <span>1:33</span>
+            </a>
           </li>
-          <li id="tutorial-12">
-            <img src="./src/imagenes/tutorial-organizar.webp" alt="Zorro polar, hecho con cuentas" width="640" height="360" loading="lazy" />
-            <h3>Organizar y respaldar</h3>
-            <span>1:50</span>
+          <li id="tutorial-organizar">
+            <a href="./videos/organizar.mp4">
+              <img src="./src/imagenes/tutorial-organizar.webp" alt="Zorro polar, hecho con cuentas" width="640" height="360" loading="lazy" />
+              <h3>Organizar y respaldar</h3>
+              <span>1:50</span>
+            </a>
           </li>
         </ol>
       </section>
@@ -225,6 +249,19 @@
         </ol>
       </section>
     </main>
+
+    <dialog id="visor" aria-labelledby="visor-titulo">
+      <div class="visor-cabeza">
+        <h2 id="visor-titulo"></h2>
+        <button type="button" id="visor-copiar">Copiar enlace</button>
+        <button type="button" id="visor-cerrar">Cerrar</button>
+      </div>
+      <video id="visor-video" controls playsinline preload="metadata"></video>
+      <div class="visor-pie">
+        <button type="button" id="visor-anterior">Anterior</button>
+        <button type="button" id="visor-siguiente">Siguiente</button>
+      </div>
+    </dialog>
 
     <footer>
       <img src="/icono.png" alt="" width="26" height="26" />
