@@ -18,6 +18,9 @@
     <meta property="og:image:alt" content="Pepitas, con un colibrí y una flor hechos con cuentas" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="/icono.png" />
+    <script>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anima')
+    </script>
     <script type="module" src="/src/pagina.ts"></script>
   </head>
   <body>
@@ -40,16 +43,37 @@
           <a class="boton" href="#descarga">Muy pronto para Windows</a>
           <p class="nota">Gratis. Funciona sin internet y sin crear una cuenta.</p>
         </div>
-        <img src="./src/imagenes/colibri.webp" alt="Colibrí en vuelo junto a una flor, hecho con cuentas" width="1400" height="1240" fetchpriority="high" />
+        <div class="colibri" id="colibri">
+          <img src="./src/imagenes/colibri.webp" alt="Colibrí en vuelo junto a una flor, hecho con cuentas" width="1400" height="1240" fetchpriority="high" />
+        </div>
       </section>
 
       <section class="franja dos" style="--franja: #1c6b7c; --corrido: 0px">
         <div class="texto">
-          <h2>Como en papel, pero más rápido</h2>
-          <p>La misma cuadrícula numerada de siempre. Si te equivocas, deshaces. Si te falta espacio, agregas filas.</p>
-          <p class="nota">Muy pronto vas a poder pintar aquí mismo.</p>
+          <h2>Pruébala aquí mismo</h2>
+          <p>Termina las cerezas: elige un color y pinta donde están las marcas. O dibuja lo que quieras.</p>
+          <p>Así es la cuadrícula de Pepitas, con sus filas y columnas numeradas.</p>
         </div>
-        <div class="hoja">
+        <div class="hoja" id="prueba">
+          <div class="prueba" hidden>
+            <div class="controles">
+              <div role="group" aria-label="Herramienta">
+                <button type="button" data-herramienta="pincel" aria-pressed="true">Pincel</button>
+                <button type="button" data-herramienta="balde" aria-pressed="false">Balde</button>
+                <button type="button" data-herramienta="borrador" aria-pressed="false">Borrador</button>
+              </div>
+              <div>
+                <button type="button" id="prueba-deshacer" disabled>Deshacer</button>
+                <button type="button" id="prueba-reiniciar" disabled>Reiniciar</button>
+              </div>
+            </div>
+            <canvas tabindex="0" role="application" aria-label="Cuadrícula para pintar. Muévete con las flechas y pinta con la barra espaciadora."></canvas>
+            <div class="controles">
+              <div class="colores" role="group" aria-label="Color"></div>
+              <p class="total"></p>
+            </div>
+            <p class="oculto" role="status"></p>
+          </div>
           <img src="./src/imagenes/cuadricula.webp" alt="Cuadrícula numerada con unas cerezas a medio pintar" width="1420" height="1000" loading="lazy" />
         </div>
       </section>
@@ -57,11 +81,8 @@
       <section class="franja clara centro" id="trailer" style="--franja: #faf3e8; --corrido: 336px">
         <h2>Dos minutos para conocerla</h2>
         <div class="ventana">
-          <div class="barra" aria-hidden="true"><img src="/icono.png" alt="" width="18" height="18" />Pepitas</div>
-          <picture>
-            <source media="(max-width: 700px)" srcset="./src/imagenes/organizar-cel.webp" width="900" height="810" />
-            <img src="./src/imagenes/organizar.webp" alt="El inicio de Pepitas, con diez patrones guardados en categorías" width="1600" height="900" loading="lazy" />
-          </picture>
+          <div class="barra"><img src="/icono.png" alt="" width="18" height="18" />Pepitas</div>
+          <img src="./src/imagenes/organizar.webp" alt="El inicio de Pepitas, con diez patrones guardados en categorías" width="1600" height="900" loading="lazy" />
           <a class="ver" id="ver-trailer" href="./videos/trailer.mp4" aria-label="Ver el tráiler"></a>
         </div>
       </section>

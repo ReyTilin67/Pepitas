@@ -1,11 +1,14 @@
+import { quieto } from './cuentas'
+
 // Sin este archivo la página sirve igual: cada enlace abre su video.
 
 const pedir = <T extends Element>(selector: string) => document.querySelector<T>(selector)!
 
+const ahorra = () => (navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true
+
 /** En pantallas pequeñas o con ahorro de datos se usa la versión liviana. */
 function fuente(enlace: string) {
-  const ahorro = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData
-  return ahorro || matchMedia('(max-width: 700px), (max-height: 500px)').matches ? enlace.replace(/\.mp4$/, '-liviano.mp4') : enlace
+  return ahorra() || matchMedia('(max-width: 700px), (max-height: 500px)').matches ? enlace.replace(/\.mp4$/, '-liviano.mp4') : enlace
 }
 
 const reproducir = (video: HTMLVideoElement) =>
@@ -101,27 +104,89 @@ visor.addEventListener('close', () => {
 addEventListener('popstate', seguirDireccion)
 addEventListener('hashchange', seguirDireccion)
 
-/* Tráiler */
+/* Tráiler: arranca solo, sin sonido, cuando se ve. Los navegadores no dejan arrancar con sonido. */
 
-let trailer: HTMLVideoElement | undefined
+const abrirTrailer = pedir<HTMLAnchorElement>('#ver-trailer')
+const trailer = document.createElement('video')
+const conSonido = document.createElement('button')
+let seVe = false
+let loPausaron = false
+let propia = false
 
 function pausarTrailer() {
-  trailer?.pause()
+  if (trailer.paused) return
+  propia = true
+  trailer.pause()
 }
 
-pedir<HTMLAnchorElement>('#ver-trailer').addEventListener('click', (evento) => {
-  const enlace = evento.currentTarget as HTMLAnchorElement
-  if (evento.ctrlKey || evento.metaKey || evento.shiftKey) return
-  evento.preventDefault()
-  trailer = document.createElement('video')
+/** Reproduce el tráiler solo mientras se ve, salvo que la persona lo haya pausado. */
+function atenderTrailer() {
+  if (!trailer.isConnected || loPausaron || trailer.ended) return
+  if (seVe && !visor.open) trailer.play().catch(() => {})
+  else pausarTrailer()
+}
+
+function ponerTrailer(src: string) {
+  trailer.src = src
   trailer.controls = true
   trailer.playsInline = true
-  trailer.src = fuente(enlace.href)
   trailer.setAttribute('aria-label', 'Tráiler de Pepitas')
-  enlace.parentElement!.querySelector('picture')!.replaceWith(trailer)
-  enlace.remove()
+  abrirTrailer.before(trailer)
+}
+
+trailer.addEventListener('playing', () => {
+  loPausaron = false
+  propia = false
+  trailer.classList.add('listo')
+  abrirTrailer.hidden = true
+  conSonido.hidden = !trailer.muted
+})
+trailer.addEventListener('pause', () => {
+  if (!propia && !trailer.ended) loPausaron = true
+  propia = false
+})
+trailer.addEventListener('volumechange', () => {
+  if (!trailer.muted) conSonido.hidden = true
+})
+trailer.addEventListener('ended', () => {
+  conSonido.hidden = true
+})
+
+/** Lo que pide la persona: desde el principio, con sonido y en la mejor calidad. */
+function verTrailer() {
+  propia = false
+  loPausaron = false
+  trailer.muted = false
+  conSonido.hidden = true
+  ponerTrailer(fuente(abrirTrailer.href))
   trailer.focus()
   void reproducir(trailer)
+}
+
+abrirTrailer.addEventListener('click', (evento) => {
+  if (evento.ctrlKey || evento.metaKey || evento.shiftKey) return
+  evento.preventDefault()
+  verTrailer()
 })
+
+conSonido.type = 'button'
+conSonido.className = 'con-sonido'
+conSonido.textContent = 'Ver con sonido'
+conSonido.hidden = true
+conSonido.addEventListener('click', verTrailer)
+pedir('#trailer .barra').append(conSonido)
+
+new IntersectionObserver(
+  ([entrada]) => {
+    seVe = entrada!.isIntersecting
+    if (seVe && !trailer.src && !quieto.matches && !ahorra()) {
+      trailer.muted = true
+      ponerTrailer(abrirTrailer.href.replace(/\.mp4$/, '-liviano.mp4'))
+    }
+    atenderTrailer()
+  },
+  { threshold: 0.5 }
+).observe(abrirTrailer.parentElement!)
+visor.addEventListener('close', atenderTrailer)
 
 seguirDireccion()
