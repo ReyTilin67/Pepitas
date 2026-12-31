@@ -40,7 +40,7 @@ jobs:
               | {version: ($v.tag_name | ltrimstr("v")), bytes: .size, url: .browser_download_url}][0] // empty
           ' > version.json
           cat version.json
-          if [ -s version.json ]; then echo "hay=si" >> "$GITHUB_OUTPUT"; else echo "::notice::Todavía no hay un instalador publicado."; fi
+          if [ -s version.json ]; then echo "hay=si" >> "$GITHUB_OUTPUT"; else rm version.json; echo "::notice::Todavía no hay un instalador publicado."; fi
       - run: npm run build
       - uses: actions/configure-pages@v5
         if: steps.instalador.outputs.hay == 'si'
