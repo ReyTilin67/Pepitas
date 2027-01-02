@@ -1,9 +1,10 @@
 # Pepitas
 
-Programa para Windows para diseñar patrones de Miyuki y chaquira. Se descarga en
-[la página de Pepitas](https://reytilin67.github.io/Pepitas/).
+Programa para diseñar patrones de Miyuki y chaquira. En [la página de Pepitas](https://reytilin67.github.io/Pepitas/)
+se descarga para Windows o se usa [en el navegador](https://reytilin67.github.io/Pepitas/app/).
 
-Este repositorio tiene la página web, los videos y los instaladores.
+Este repositorio tiene la página web, los videos, los instaladores y, en `public/app`, la versión para el
+navegador ya compilada.
 
 ```bash
 npm install

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Pepitas: patrones de Miyuki y chaquira</title>
-    <meta name="description" content="Programa para Windows para diseñar patrones de Miyuki y chaquira: pinta, convierte una foto en patrón y teje fila por fila." />
+    <meta name="description" content="Programa gratis para diseñar patrones de Miyuki y chaquira: pinta, convierte una foto en patrón y teje fila por fila. Para Windows o en el navegador." />
     <meta name="theme-color" content="#faf3e8" />
     <link rel="canonical" href="https://reytilin67.github.io/Pepitas/" />
     <meta property="og:type" content="website" />
@@ -20,6 +20,12 @@
     <link rel="icon" type="image/png" href="/icono.png" />
     <script>
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anima')
+      // Lo que se ofrece depende del equipo. Un iPad dice ser un Mac, pero tiene pantalla táctil.
+      document.documentElement.dataset.equipo = /Windows NT/.test(navigator.userAgent)
+        ? 'windows'
+        : /Android|iPhone|iPad|Mobile/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)
+          ? 'otro'
+          : 'computador'
     </script>
     <script type="module" src="/src/pagina.ts"></script>
   </head>
@@ -30,7 +36,7 @@
       <nav aria-label="Secciones">
         <a href="#funciones">Qué hace</a>
         <a href="#tutoriales">Tutoriales</a>
-        <a class="boton chico" href="#descarga">Descarga</a>
+        <a class="boton chico" href="#descarga">Empezar</a>
       </nav>
     </header>
 
@@ -40,7 +46,11 @@
           <h1>Pepitas</h1>
           <p class="frase">Diseña tus patrones de Miyuki y chaquira.</p>
           <p>Pinta cuenta por cuenta, sigue el tejido fila por fila y lleva la cuenta de tus colores.</p>
-          <a class="boton" data-instalador href="%INSTALADOR%">Descargar para Windows</a>
+          <div class="botones">
+            <a class="boton" data-instalador data-para="windows" href="%INSTALADOR%">Descargar para Windows</a>
+            <a class="boton segundo" data-para="windows computador" href="./app/">Usar en el navegador</a>
+            <a class="boton" data-para="otro" href="#descarga">Cómo empezar</a>
+          </div>
           <p class="nota">Gratis. Funciona sin internet y sin crear una cuenta.</p>
         </div>
         <div class="colibri" id="colibri">
@@ -169,7 +179,7 @@
 
       <section class="franja clara" id="tutoriales" style="--franja: #f1e6d6; --corrido: 768px">
         <h2>Tutoriales</h2>
-        <p class="bajada">Doce videos cortos, de uno a dos minutos. Empieza por el primero o ve al que necesites.</p>
+        <p class="bajada">Doce videos cortos, de uno a dos minutos. Empieza por el primero o ve al que necesites. Se grabaron en Windows; en el navegador solo cambia cómo se guardan los archivos y los respaldos.</p>
         <ol class="tutoriales">
           <li id="tutorial-primero">
             <a href="./videos/primero.mp4">
@@ -258,22 +268,37 @@
         </ol>
       </section>
 
-      <section class="franja dos parejo" id="descarga" style="--franja: #b3273f; --corrido: 240px">
-        <div class="texto">
-          <h2>Descarga Pepitas</h2>
-          <p data-si-windows>Para Windows 10 y 11.</p>
-          <p data-si-otro hidden>Pepitas es para computadores con Windows 10 u 11. Abre esta página allá para descargarla.</p>
+      <section class="franja" id="descarga" style="--franja: #b3273f; --corrido: 240px">
+        <h2>Empieza a usarla</h2>
+        <div class="texto" data-para="otro">
+          <p>Pepitas es para computadores. Comparte el enlace y ábrelo en uno.</p>
           <div class="acciones">
-            <button type="button" class="boton claro" id="compartir" data-si-otro hidden>Compartir el enlace</button>
-            <a class="boton claro" data-instalador data-si-windows href="%INSTALADOR%">Descargar Pepitas</a>
+            <button type="button" class="boton claro" id="compartir">Compartir el enlace</button>
           </div>
-          <p class="nota">Versión %VERSION%, %MB% MB. Gratis.</p>
         </div>
-        <ol class="pasos">
-          <li>Abre el archivo descargado.</li>
-          <li>Si Windows muestra un aviso, elige «Más información» y luego «Ejecutar de todas formas». Sale porque el programa no tiene firma digital.</li>
-          <li>Crea tu primer patrón.</li>
-        </ol>
+        <div class="opciones">
+          <div class="texto">
+            <h3>Instalada en Windows</h3>
+            <p>Para Windows 10 y 11. Cada patrón queda como un archivo en tus documentos.</p>
+            <div class="acciones" data-para="windows computador">
+              <a class="boton claro" data-instalador href="%INSTALADOR%">Descargar Pepitas</a>
+            </div>
+            <p class="nota">Versión %VERSION%, %MB% MB. Gratis.</p>
+            <ol class="pasos" data-para="windows computador">
+              <li>Abre el archivo descargado.</li>
+              <li>Si Windows muestra un aviso, elige «Más información» y luego «Ejecutar de todas formas». Sale porque el programa no tiene firma digital.</li>
+            </ol>
+          </div>
+          <div class="texto" id="en-navegador">
+            <h3>En el navegador</h3>
+            <p>Para Mac, Windows o Linux, sin instalar nada. Ábrela en Chrome, Edge, Firefox o Safari.</p>
+            <div class="acciones" data-para="windows computador">
+              <a class="boton claro" href="./app/">Usar en el navegador</a>
+            </div>
+            <p class="nota">Gratis y sin crear una cuenta.</p>
+            <p>Tus patrones quedan guardados en ese navegador, y se pierden si borras sus datos. Por eso puedes descargarlos todos en un respaldo.</p>
+          </div>
+        </div>
       </section>
     </main>
 

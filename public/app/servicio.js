@@ -11,12 +11,12 @@ const ARCHIVOS = {
   "icono-512.png": "sha256-QTN42TU+gQRWH3ctji7klMjTJdqP9rVSYR0V7wmokuY=",
   "icono-recortable.png": "sha256-Xl1XlfX0xNfCHAHa1ed0Sn+rrk7Da/TPy6x6+J9zPus=",
   "icono.png": "sha256-A66pKF47es6jQc0mQHCeiKPfBUVWnUL/rWFBmvaQ6jc=",
-  "./": "sha256-yqLXT0Ny2DeqlQRV3q56cXa2dyfYrr935OdUDY682go=",
+  "./": "sha256-AGcQLkrr/CNY0z+Y+rB1dgy759HCVRxVwD9lGsH9I4Y=",
   "manifest.webmanifest": "sha256-7GvBYEL4yB35c0TPTGNdLXVgBegQH8/vY5F7AxHovGM="
 }
 // La dirección es compartida con la página de Pepitas: el nombre distingue lo de la app.
 const PREFIJO = 'pepitas-app-'
-const NOMBRE = PREFIJO + 'ygxeJlGDziCG'
+const NOMBRE = PREFIJO + 'DLDxRUg3didZ'
 
 self.addEventListener('install', (e) => {
   // La huella evita guardar un archivo viejo que siga en la memoria del servidor: si no coincide,
